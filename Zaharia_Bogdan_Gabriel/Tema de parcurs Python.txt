@@ -1,0 +1,49 @@
+Tema de parcurs Python
+Zaharia Bogdan Gabriel - Grupa 422E, Echipa E22
+
+
+1. Ce trebuie instalat si cum se ruleaza
+
+Pentru rulare am folosit Python 3 si urmatoarele librarii instalate cu pip:
+pip install pandas matplotlib pytest
+Toate fisierele (employee.py, problema1.py, test_problema1.py, problema2.py si data.csv) trebuie sa fie in acelasi folder.
+Comenzi de rulare din terminal (cmd):
+python problema1.py
+pytest
+python problema2.py
+
+
+2. Explicatii pe scurt
+
+Calcule pentru numele meu (Zaharia Bogdan Gabriel):
+- Prenumele "Bogdan Gabriel" are 13 litere -> X = 13
+- Numele "Zaharia" are 7 litere -> Y = 7
+
+Problema 1 (problema1.py + test_problema1.py):
+Am creat clasa Manager care mosteneste clasa Employee din employee.py si am adaugat variabila mgr_count pentru a numara cate obiecte Manager fac.
+In constructorul __init__ am apelat super().__init__() pentru nume si salariu si am adaugat task, position si department ("E22_Zaharia_Bodringa").
+Cum X = 13 si 13 % 6 da restul 1, in metoda display_employee() am pus sa se afiseze doar numele managerului.
+Din Y = 7 a iesit 7 / 5 = 1 obiect Manager cu 7 / 6 = 1 task. Am mai facut doua obiecte Employee, am apelat display_employee() pe ele si am afisat emp_count.
+In test_problema1.py am pus doua teste simple pentru pytest ca sa verific contorul mgr_count si afisarea numelui.
+
+Problema 2 (problema2.py):
+Am citit data.csv cu pandas.read_csv().
+Am facut trei functii pentru grafice:
+- prima ploteaza toate valorile pentru Durata, Puls, MaxPuls si Calorii;
+- a doua ia primele 13 randuri cu .head(13) pentru Durata, Puls si Calorii;
+- a treia ia ultimele 7 randuri cu .tail(7) doar pentru Durata si Puls. Pentru X % 6 == 1 am pus culorile albastru si galben si markerul '^' (triunghi in sus).
+Ca sa nu se deschida trei ferestre separate, am pus graficele intr-o fereastra Tkinter cu 3 butoane.
+
+
+3. Bibliografie si resurse folosite
+
+- Fisierele de pe Teams de la curs (employee.py, data.csv, calp.python.extras)
+- Tutoriale Pandas si Matplotlib de pe W3Schools:
+  https://www.w3schools.com/python/pandas/default.asp
+  https://www.w3schools.com/python/matplotlib_intro.asp
+- Documentatie Pytest:
+  https://www.tutorialspoint.com/pytest/index.htm
+- Exemplu de integrare grafic Matplotlib in Tkinter:
+  https://matplotlib.org/stable/gallery/user_interfaces/embedding_in_tk_sgskip.html
+- Conversatie Gemini (folosita pentru integrarea in Tkinter si sintaxa capsys la pytest):
+-https://share.gemini.google/V6GZgBsPGjfY
